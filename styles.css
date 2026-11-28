@@ -159,6 +159,7 @@ a:focus-visible, iframe:focus-visible {
 
 .video-frame {
   position: relative;
+  inline-size: 100%;
   min-block-size: 200px;
   overflow: hidden;
   border: 2px solid var(--ivory);
