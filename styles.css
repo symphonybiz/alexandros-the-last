@@ -1,0 +1,339 @@
+:root {
+  color-scheme: dark;
+  --ink: #02101b;
+  --ivory: #fff0cf;
+  --gold: #f4b64b;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--serif);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible, iframe:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3;
+  inset: 0.8rem auto auto 0.8rem;
+  padding: 0.65rem 1rem;
+  background: var(--ivory);
+  color: var(--ink);
+  transform: translateY(-170%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(1rem, 4vw, 3.25rem);
+  max-inline-size: 96rem;
+  margin-inline: auto;
+  padding: clamp(0.65rem, 1.5vw, 1.15rem) 4.7%;
+}
+
+.site-nav a {
+  display: grid;
+  min-block-size: 2.75rem;
+  align-items: center;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(36rem, 76vw, 73rem);
+}
+
+.hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  display: block;
+  inline-size: min(100%, 104rem);
+  block-size: auto;
+  margin-inline: auto;
+  mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 92%, transparent);
+}
+
+.hero-inner {
+  max-inline-size: 96rem;
+  margin-inline: auto;
+  padding: clamp(2.6rem, 4.6vw, 4.7rem) 4.7% 0;
+}
+
+.identity {
+  inline-size: min(34.5vw, 30rem);
+  text-align: center;
+}
+
+.artist-logo {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.artist-quote {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  max-inline-size: 24rem;
+  align-items: start;
+  gap: 0.24em;
+  margin: clamp(1.3rem, 2.7vw, 2.25rem) auto 0;
+  font-size: clamp(1.08rem, 2.18vw, 2rem);
+  font-style: italic;
+  line-height: 1.23;
+  text-align: start;
+}
+
+.quote-mark {
+  color: var(--gold);
+  font-size: 2.9em;
+  font-style: normal;
+  line-height: 0.87;
+}
+
+.artist-quote p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.watch {
+  inline-size: min(78%, 70rem);
+  margin-inline: auto;
+  padding-block: clamp(0.5rem, 1.7vw, 1.5rem) clamp(1.9rem, 4.4vw, 4rem);
+  text-align: center;
+}
+
+.watch h1 {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2.7vw, 2rem);
+  margin: 0 0 clamp(0.85rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.82rem, 4.65vw, 4.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.watch h1::before, .watch h1::after {
+  flex: 1;
+  min-inline-size: 0.5rem;
+  border-block-start: 1px solid var(--gold);
+  content: '';
+}
+
+.video-frame {
+  position: relative;
+  min-block-size: 200px;
+  overflow: hidden;
+  border: 2px solid var(--ivory);
+  border-radius: 3px;
+  background: #08192b;
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.video-launch, .video-frame iframe {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.video-launch {
+  display: grid;
+  place-items: center;
+}
+
+.video-poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.play-icon {
+  position: relative;
+  inline-size: clamp(3.6rem, 8vw, 5.4rem);
+  block-size: auto;
+  transition: transform 160ms ease;
+}
+
+.video-launch:hover .play-icon, .video-launch:focus-visible .play-icon {
+  transform: scale(1.1);
+}
+
+.youtube-fallback {
+  display: inline-block;
+  min-block-size: 2.75rem;
+  margin-block-start: 0.45rem;
+  padding: 0.7rem 0.35rem;
+  font: 500 0.875rem/1.4 var(--sans);
+}
+
+.youtube-fallback:hover {
+  color: var(--gold);
+}
+
+.contacts {
+  padding: clamp(3.65rem, 6vw, 6.25rem) 1rem clamp(2.5rem, 4.5vw, 4.25rem);
+  background: var(--gold) url('assets/ember-footer.webp') center top / cover no-repeat;
+  color: var(--ink);
+  text-align: center;
+}
+
+.contact-details {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  font-style: normal;
+}
+
+.email {
+  display: inline-block;
+  min-block-size: 2.75rem;
+  font-size: clamp(1.05rem, 4.3vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+}
+
+.email:hover {
+  text-decoration-color: currentColor;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.65rem, 3.5vw, 2.65rem);
+  margin: clamp(1rem, 2.3vw, 1.85rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links a {
+  display: flex;
+  min-inline-size: clamp(7.6rem, 19vw, 14rem);
+  min-block-size: 3rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem clamp(1rem, 2vw, 1.5rem);
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: clamp(1rem, 2.3vw, 1.65rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: #12293e;
+}
+
+.social-links a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.social-links img {
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 47.5rem) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-nav {
+    padding-inline: 1.125rem;
+  }
+
+  .hero {
+    display: flex;
+    min-block-size: 0;
+    flex-direction: column-reverse;
+  }
+
+  .hero-inner {
+    inline-size: 100%;
+    padding: 0.25rem 1rem 0;
+  }
+
+  .identity {
+    inline-size: min(70vw, 20rem);
+    margin-inline: auto;
+  }
+
+  .artist-quote {
+    inline-size: fit-content;
+    font-size: clamp(1.16rem, 3.4vw, 1.55rem);
+  }
+
+  .hero-art {
+    position: static;
+    margin-block-start: 0.2rem;
+  }
+
+  .watch {
+    inline-size: calc(100% - 2rem);
+  }
+
+  .email {
+    display: inline-grid;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .play-icon {
+    transition: none;
+  }
+}
